@@ -1,0 +1,25 @@
+{
+    "compilerOptions": {
+      "module": "commonjs",
+      "outDir": "dist",
+      "removeComments": true,
+      "sourceMap": true,
+      "strict": true,
+      "allowUnreachableCode": false,
+      "emitDecoratorMetadata": true,
+      "experimentalDecorators": true,
+      "noUnusedLocals": true,
+      "noUnusedParameters": true,  
+      "target": "es6",
+      "baseUrl": "./",
+      "declaration": true,
+      "incremental": true,
+      "pretty": true
+    },
+    "exclude": [
+        "src/**/*.spec.ts",
+        "node_modules",
+        "views",
+        "public"
+    ]
+}
