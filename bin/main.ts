@@ -4,23 +4,23 @@
  * Module dependencies.
  */
 
-import { app } from '../app';
-//import * as debug from 'debug';
 import * as http from 'http';
-//const debugLogger = debug('booking:server');
+import { app } from '../app/app';
+// import * as debug from 'debug';
+// const debugLogger = debug('booking:server');
 
 /**
  * Get port from environment and store in Express.
  */
 
-var port = normalizePort(process.env.PORT || '3000');
+const port = normalizePort(process.env.PORT || '3000');
 app.set('port', port);
 
 /**
  * Create HTTP server.
  */
 
-var server = http.createServer(app);
+const server = http.createServer(app);
 
 /**
  * Listen on provided port, on all network interfaces.
@@ -35,7 +35,7 @@ server.on('listening', onListening);
  */
 
 function normalizePort(val: string) {
-  var port = parseInt(val, 10);
+  const port = parseInt(val, 10);
 
   if (isNaN(port)) {
     // named pipe
@@ -59,24 +59,24 @@ function onError(error: { syscall: string; code: any; }) {
     throw error;
   }
 
-  var bind = typeof port === 'string'
-    ? 'Pipe ' + port
-    : 'Port ' + port;
+  const bind = typeof port === 'string'
+    ? `Pipe ${port}`
+    : `Port ${port}`;
 
   // handle specific listen errors with friendly messages
   switch (error.code) {
-    case 'EACCES':
-      console.error(bind + ' requires elevated privileges');
+  case 'EACCES':
+    console.error(`${bind} requires elevated privileges`);
       process.exit(1);
-      // @ts-ignore
-      break;
-    case 'EADDRINUSE':
-      console.error(bind + ' is already in use');
-      process.exit(1);
-      // @ts-ignore
-      break;
-    default:
-      throw error;
+    // @ts-ignore
+    break;
+  case 'EADDRINUSE':
+    console.error(`${bind} is already in use`);
+    process.exit(1);
+    // @ts-ignore
+    break;
+  default:
+    throw error;
   }
 }
 
@@ -85,9 +85,9 @@ function onError(error: { syscall: string; code: any; }) {
  */
 
 function onListening() {
-  var addr = server.address();
-  var bind = typeof addr === 'string'
-    ? 'pipe ' + addr
-    : 'port ' + addr!.port;
-  console.log('Listening on ' + bind);
+  const addr = server.address();
+  const bind = typeof addr === 'string'
+    ? `pipe ${addr}`
+    : `port ${addr!.port}`;
+  console.log(`Listening on ${bind}`);
 }

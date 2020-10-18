@@ -1,33 +1,24 @@
 import * as createError from 'http-errors';
 import * as express from 'express';
-import * as path from 'path';
+import { router as indexRouter } from './index';
+// eslint-disable-next-line import/order
 import cookieParser = require('cookie-parser');
 
-
-import { router as indexRouter } from './routes/index';
-import { router as usersRouter } from './routes/users';
-
-var app = express();
-
-// view engine setup
-app.set('views', path.join(__dirname, '..', 'views'));
-app.set('view engine', 'pug');
+const app = express();
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
-app.use(express.static(path.join(__dirname, '..', 'public')));
 
 app.use('/', indexRouter);
-app.use('/users', usersRouter);
 
 // catch 404 and forward to error handler
-app.use(function(_req: any, _res: any, next) {
+app.use((_req: any, _res: any, next) => {
   next(createError(404));
 });
 
 // error handler
-app.use(function(err: any, req: any, res: any, _next: any) {
+app.use((err: any, req: any, res: any, _next: any) => {
   // set locals, only providing error in development
   res.locals.message = err.message;
   res.locals.error = req.app.get('env') === 'development' ? err : {};
